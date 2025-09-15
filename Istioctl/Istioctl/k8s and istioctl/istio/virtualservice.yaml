@@ -1,0 +1,21 @@
+---
+apiVersion: networking.istio.io/v1beta1
+kind: VirtualService
+metadata:
+  name: frontend
+  namespace: springboot-app
+spec:
+  hosts:
+  - "frontend.minikube.local"
+  gateways:
+  - frontend-gateway
+  http:
+  - route:
+    - destination:
+        host: frontend
+        subset: v1
+      weight: 90
+    - destination:
+        host: frontend
+        subset: v2
+      weight: 10

@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: springboot-app
+data:
+  # example config
+  DATABASE_URL: jdbc:mysql://mysql:3306/mydb
